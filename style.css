@@ -136,6 +136,10 @@ input:focus{outline:none;border-color:var(--green)}
 .lp-item:last-child{border-bottom:none}
 .lp-text{font-size:13px;line-height:1.55;color:var(--gray-700)}
 .lp-meta{font-size:10px;color:var(--gray-400);font-family:'DM Mono',monospace;margin-top:3px;margin-bottom:2px}
+.lp-tag{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;line-height:1.5;white-space:nowrap}
+.lp-tag-cbl{background:var(--amber-light);color:var(--amber-dark)}
+.lp-tag-sds{background:var(--blue-light);color:#1d4ed8}
+.lp-tag-sub{background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200)}
 .sched-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--gray-100);font-size:13px}
 .sched-row:last-child{border-bottom:none}
 .sdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}

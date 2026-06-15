@@ -1,139 +1,225 @@
-const TNAMES=["T1: Cardiovascular & Respiratory","T2: Gastroenterology & Renal","T3: Neurology, Endocrinology & Diabetes","T4: Rheumatology, Older Person's Health & Palliative Care","T5: Infectious Disease, Sexual Health & Dermatology","T6: Oncology & Haematology"];
+const TNAMES=["T1: Introduction to Gynaecology","T2: Early Pregnancy","T3: Antenatal Care","T4: Labour, Birth & Postpartum","T5: Gynaecology Across the Lifespan","T6: Medical Problems & Global Health"];
 const COLS={CP:"Clinical Practice",SS:"Science & Scholarship",HSE:"Health, Society & Environment",PD:"Professional Development"};
-// RAW: [topic, col, text, [[linkLabel, url], ...]]
+// RAW: [topic, col, text, [[linkLabel,url],...], [tags]]
+// tags: 'CBL' = drawn from a CBL case trigger (high-yield); any other string = subtopic label
 // ADDITIONAL: [topic, label, url]  — additional/supplementary readings
 const RAW=[
-[1,"CP","Analyse clinical features, severity markers, pathophysiology, investigations and management of common arrhythmias; compare emergency vs non-emergency management.",[["Life in the Fast Lane ECG Library","https://litfl.com/ecg-library/"],["ECI NSW — Cardiology resources","https://aci.health.nsw.gov.au/networks/eci/clinical/clinical-tools/cardiology"]]],
-[1,"CP","Assess atrial fibrillation: clinical presentation, severity markers, investigations and principles of management; compare pathophysiology with atrial flutter and other atrial arrhythmias.",[["Brieger MJA 2018 — AF guidelines","https://www.mja.com.au/journal/2018/209/8/national-heart-foundation-australia-and-cardiac-society-australia-and-new"],["Brieger MJA 2018 — CHA2DS2-VA scoring","https://onlinelibrary-wiley-com.ezproxy.newcastle.edu.au/doi/10.5694/mja18.00646"]]],
-[1,"CP","Construct indications, complications and contraindications for anticoagulation; explain evidence for stroke prevention in AF and prosthetic heart valves; contrast with antiplatelet therapy.",[["CSANZ 2025 — Management of ACS","https://www.heartfoundation.org.au/for-professionals/acs-guideline"]]],
-[1,"CP","Tabulate causes and clinical features of systolic and diastolic murmurs; outline investigations and management of valvular conditions including prosthetic valve complications.",[]],
-[1,"CP","Analyse haemoptysis: clinical features, risk factors, causes, investigative approach, red flag symptoms/signs, and emergency management of large-volume haemoptysis.",[]],
-[1,"CP","Evaluate obstructive and central sleep apnoea: presentation, risk factors, complications, causes, investigations and management; critique utility/limitations of common screening tools; compare therapeutic approaches by severity.",[["Mansfield MJA 2013 — How to assess and treat adult OSA","https://www.mja.com.au/journal/2013/199/8/how-assess-diagnose-refer-and-treat-adult-obstructive-sleep-apnoea-commentary"],["Austroads AP-G56-17 — Assessing fitness to drive","https://austroads.com.au/publications/assessing-fitness-to-drive/ap-g56/roles-and-responsibilities"]]],
-[1,"CP","Outline bronchiectasis: causes, clinical presentation, investigations and management principles; develop long-term care plan addressing exacerbation prevention and patient education.",[]],
-[1,"CP","Analyse recurrent pneumonias including cystic fibrosis: clinical features, investigations, complications, management; interpret diagnostic results; appraise role of MDT.",[["Cystic Fibrosis Australia — Diagnosis","https://www.cysticfibrosis.org.au/diagnosis/"]]],
-[1,"SS","Identify CXR abnormalities: pneumothorax, lung collapse, changes of tuberculosis.",[]],
-[1,"SS","Interpret TB investigations: Mantoux / QuantiFERON Gold, sputum AFB and PCR testing.",[]],
-[1,"SS","Interpret ABGs; define Type 1 vs Type 2 respiratory failure.",[]],
-[1,"SS","Identify ECG features of: AF, SVT, VT, long QT syndromes, Brugada syndrome, Wolff-Parkinson-White, and acute coronary syndromes.",[]],
-[1,"SS","Describe indications for amiodarone and its side effects; contrast with other anti-arrhythmic medications.",[]],
-[1,"SS","Recognise drugs which can lead to arrhythmias.",[]],
-[1,"SS","Calculate CHA2DS2-VA score and determine anticoagulation need in clinical scenarios.",[["Brieger MJA 2018 — CHA2DS2-VA calculator","https://onlinelibrary-wiley-com.ezproxy.newcastle.edu.au/doi/10.5694/mja18.00646"]]],
-[1,"SS","Evaluate indications, complications and mechanism of anti-resorptive and CFTR therapies in cystic fibrosis.",[]],
-[1,"HSE","Identify risk factors for Rheumatic Heart Disease; justify rationale for NSW RHD Register.",[["NSW RHD Register — RHD Australia","https://www.rhdaustralia.org.au/new-south-wales"]]],
-[1,"HSE","Evaluate use of antibiotic prophylaxis for infective endocarditis.",[["AIMED — Choosing Wisely 2015: Antibiotic prophylaxis for infective endocarditis","https://aimed.net.au/2015/09/14/choosing-wisely-antibiotic-prophylaxis-for-prevention-of-infective-endocarditis/"]]],
-[1,"HSE","Evaluate global impact of TB, growing drug resistance, and link between TB and HIV.",[["WHO Fact Sheet 2018 — Tuberculosis","https://www.who.int/news-room/fact-sheets/detail/tuberculosis"]]],
-[1,"SS","Evaluate role of newborn screening, sweat testing, CFTR genetic testing and pulmonary function testing in cystic fibrosis.",[["Cystic Fibrosis Australia — Diagnosis","https://www.cysticfibrosis.org.au/diagnosis/"]]],
-[1,"PD","Justify why investigations should be rationalised for a patient presenting with palpitations.",[["Ling, Medicine Today 2015 — Clinical investigations from the RACP","https://medicinetoday.com.au/sites/default/files/cpd/MT2015-10-043-LING.pdf"]]],
-[1,"PD","Demonstrate how to communicate implications of a new OSA diagnosis to a truck driver (fitness-to-drive context).",[["Austroads AP-G56-17 — Fitness to drive","https://austroads.com.au/publications/assessing-fitness-to-drive/ap-g56/roles-and-responsibilities"]]],
-[2,"CP","Evaluate clinical presentation, common triggers, red flag features, investigations and management of GORD, H. pylori infection and dyspepsia; differentiate based on clinical/investigative findings.",[["NPS Medicinewise — Managing GORD with PPIs","https://www.nps.org.au/professionals/managing-gord-with-ppis-in-primary-care"],["NPS Medicinewise — Functional dyspepsia","https://www.nps.org.au/australian-prescriber/articles/functional-dyspepsia"]]],
-[2,"CP","Tabulate indications, contraindications and complications of endoscopy and colonoscopy; appraise appropriateness of endoscopic procedures in various clinical scenarios.",[]],
-[2,"CP","Analyse common causes, clinical features and red flags for nausea and vomiting; evaluate commonly used antiemetics including mechanism of action and side effects.",[["UpToDate — Approach to nausea and vomiting (algorithm)","https://www.uptodate.com.acs.hcn.com.au/contents/image?imageKey=GAST%2F78422"],["Bristol Stool Chart — Continence Foundation of Australia","https://www.continence.org.au/pages/bristol-stool-chart.html"]]],
-[2,"CP","Compare and contrast clinical presentation, complications, investigations and management of IBD vs other causes of bloody diarrhoea; justify antibiotic therapy based on clinical indications.",[]],
-[2,"CP","Describe clinical features, causes, investigations and management of haematemesis; identify red flag signs; evaluate and contrast management of peptic ulcer bleeding vs oesophageal variceal bleeding.",[["MDCalc — Rockall Score for Upper GI Bleeding","https://www.mdcalc.com/rockall-score-upper-gi-bleeding-pre-endoscopy"]]],
-[2,"CP","Critically appraise differential diagnosis of abdominal bloating and loose bowel motions incorporating red flag features; design evidence-based management plan for IBS with patient-centred care.",[]],
-[2,"CP","Evaluate causes, assessment strategies, investigations and emergency management of acute renal failure; justify indications and methods of renal replacement therapy and potential complications.",[]],
-[2,"CP","Analyse clinical presentation, underlying causes and investigative approaches for haematuria and/or proteinuria; categorise causes by microscopic/macroscopic origin and anatomical location.",[["Kidney Health Australia — CKD detection algorithm 2021","https://kidney.org.au/uploads/resources/Algorithm-for-initial-detection-of-CKD_2021_logo.pdf"]]],
-[2,"CP","Formulate management plan for acute electrolyte abnormalities including hyperkalaemia and hypokalaemia; critique risks and benefits of oral vs IV options.",[]],
-[2,"CP","Appraise causes, staging, complications and management strategies for chronic renal failure; compare options for renal replacement therapy including dialysis modalities and transplantation.",[["Kidney Health Australia — My Kidneys My Choice decision aid","https://kidney.org.au/your-kidneys/support/kidney-disease/treatment/choosing-your-treatment"]]],
-[2,"CP","Differentiate haemoglobinuria from myoglobinuria based on causes, clinical/lab findings and management; develop management plan for rhabdomyolysis.",[]],
-[2,"SS","Accurately examine fluid status: clinical features of dehydration and fluid overload; contrast expected electrolyte, creatinine and urea results in dehydration vs upper GI bleeding.",[]],
-[2,"SS","Identify features of electrolyte disturbance on ECG: hyperkalaemia and hypokalaemia.",[]],
-[2,"SS","Assess how renal impairment and extremes of body weight influence medication pharmacokinetics; evaluate appropriate prescribing adjustments for antibiotics and anticoagulants.",[]],
-[2,"SS","Formulate own diagnostic algorithm for nausea and vomiting.",[["UpToDate — Diagnostic algorithm: nausea and vomiting","https://www.uptodate.com.acs.hcn.com.au/contents/image?imageKey=GAST%2F78422"]]],
-[2,"SS","Assess patient's stool using the Bristol Stool Chart.",[["Continence Foundation of Australia — Bristol Stool Chart","https://www.continence.org.au/pages/bristol-stool-chart.html"]]],
-[2,"SS","Calculate and interpret the adapted Rockall Score.",[["MDCalc — Rockall Score for Upper GI Bleeding","https://www.mdcalc.com/rockall-score-upper-gi-bleeding-pre-endoscopy"]]],
-[2,"SS","Interpret Hepatitis B and C serology and explain results to a patient.",[["ASHM 2015 — Decision making in HBV","https://ashm.org.au/products/product/1976963402"]]],
-[2,"HSE","Draw and label an algorithm flow chart of a kidney health check.",[["Kidney Health Australia — CKD detection algorithm 2021","https://kidney.org.au/uploads/resources/Algorithm-for-initial-detection-of-CKD_2021_logo.pdf"]]],
-[2,"HSE","Evaluate the Australian bowel cancer screening program for asymptomatic patients and barriers to uptake; define appropriate actions if FOBT is positive.",[["Cancer Council Australia — Colorectal cancer screening guidelines 2017","https://wiki.cancer.org.au/australia/Guidelines:Colorectal_cancer/Population_screening_recommendations"]]],
-[2,"HSE","Describe how Hepatitis C can be eradicated in Australia; explain how barriers to accessing treatment have been addressed.",[["Kwon, Journal of Viral Hepatitis 2018 — HCV eradication in Australia","https://onlinelibrary.wiley.com/doi/epdf/10.1111/jvh.13013"]]],
-[2,"PD","Formulate strategies for communicating, displaying and delivering information about a medical condition to suit varying levels of health literacy.",[["GESA — Patient information resources","https://www.gesa.org.au/education/patient-resources/"]]],
-[2,"PD","Evaluate how doctors should best deliver evidence-based information to patients, using management options for end-stage CKD as an example.",[["Kidney Health Australia — My Kidneys My Choice decision aid","https://kidney.org.au/your-kidneys/support/kidney-disease/treatment/choosing-your-treatment"]]],
-[3,"CP","Compare and contrast clinical presentation, initial and definitive investigations, and emergency management of vasovagal syncope, cardiac syncope, and seizures.",[["Angus-Leppan BMJ 2014 — First seizures in adults","https://www.bmj.com/content/348/bmj.g2470.long"]]],
-[3,"CP","Categorise causes and clinical features of seizures including seizure subtypes; outline appropriate investigations and expected findings.",[]],
-[3,"CP","Analyse clinical presentation and common causes of primary and secondary headache; determine appropriate investigations based on red flag features and headache subtype.",[["HNE Healthpathways — Headaches: initial management","https://hne.communityhealthpathways.org/43696.htm"],["HNE Healthpathways — Useful questions for headache history","https://hne.communityhealthpathways.org/19994.htm"],["Australian Prescriber — Migraine management","https://australianprescriber.tg.org.au/articles/migraine-management.html"]]],
-[3,"CP","Evaluate clinical presentation, pathophysiology, causes, investigation and management of: unilateral/bilateral ophthalmoplegia, ptosis, facial nerve palsy, internuclear ophthalmoplegia, Horner's syndrome, 3rd nerve palsy, optic neuritis, multiple sclerosis, wasting of small muscles of the hand, carpal tunnel syndrome, peripheral neuropathy (incl. red flags), polyneuropathy and plexopathy, mononeuritis multiplex, foot drop.",[["Bilyk, Review of Ophthalmology 2012 — How to spot and treat dangerous ptosis","https://www.reviewofophthalmology.com/article/how-to-spot-and-treat-dangerous-ptosis"],["Phan, Australian Family Physician 2016 — General practice approach to Bell's palsy","https://www.racgp.org.au/afp/2016/november/a-general-practice-approach-to-bell%E2%80%99s-palsy/"]]],
-[3,"CP","Identify and assess muscle weakness without sensory features: proximal myopathy, myasthenia gravis, Lambert-Eaton syndrome, and motor neuron disease.",[["NHS Guidelines 2023 — Myasthenia Gravis management","https://www.nhs.uk/conditions/myasthenia-gravis/treatment/"],["MND Australia 2016 — MND Diagnostic Tool","https://www.mndcare.net.au/Documents/Red-Flags/MND_Diagnostic_Tool_FINAL.aspx"]]],
-[3,"CP","Assess and analyse: Type 1 & 2 diabetes mellitus, LADA, drug-induced hyperglycaemia, hyperparathyroidism, hypercalcaemia (including emergency management), and diabetes insipidus.",[]],
-[3,"CP","Assess and analyse endocrinopathies presenting as: 'anxiety and palpitations', 'flushing and diarrhoea', 'hunger and shaking', 'fatigue'; including hyperthyroidism, hypothyroidism, hyperparathyroidism, primary/secondary adrenal insufficiency, and phaeochromocytoma.",[["Gargya, Internal Medicine Journal 2016 — Prescribing glucocorticoids in emergency setting","https://www.ncbi.nlm.nih.gov/pubmed/26968598#"],["HNE Healthpathways — Long-term therapeutic glucocorticoids (patient info)","https://hne.communityhealthpathways.org/files/patientinfo/LongTermTherapeuticGlucocorticoidsPI.pdf"]]],
-[3,"CP","Assess osteoporosis and osteopenia: clinical features, causes, investigations, management; justify use of calcium, vitamin D and anti-resorptive therapies.",[["FRAX WHO — Fracture risk calculator","https://www.sheffield.ac.uk/FRAX/tool.aspx?country=31"],["Garvan Institute — Bone fracture risk calculator","https://www.garvan.org.au/promotions/bone-fracture-risk/calculator/"]]],
-[3,"CP","Evaluate testosterone deficiency: clinical presentation, causes and diagnostic approach including genetic syndromes (e.g. Klinefelter syndrome).",[]],
-[3,"CP","Understand principles of initiating testosterone and oestrogen therapy in cisgender and transgender/gender-diverse individuals; appraise risks, benefits and monitoring strategies.",[["Cheung, MJA 2019 — Hormonal management of transgender and gender diverse individuals","https://onlinelibrary.wiley.com/doi/abs/10.5694/mja2.50259"],["RACP/AJGP 2020 — Hormone therapy for trans- and gender-diverse patients","https://www1.racgp.org.au/ajgp/2020/july/hormone-therapy-for-trans-and-gender-diverse-patie"]]],
-[3,"SS","Tabulate pharmacological agents used to terminate and prevent seizures and their common side effects.",[["NICE Epilepsy overview 2019","https://pathways.nice.org.uk/pathways/epilepsy"]]],
-[3,"SS","Identify and list common causes of drug-induced seizures.",[]],
-[3,"SS","Formulate an initial management plan tailored to headache aetiology and severity.",[["HNE Healthpathways — Headaches","https://hne.communityhealthpathways.org/43696.htm"]]],
-[3,"SS","List common management strategies used in migraine.",[["Australian Prescriber — Migraine Management","https://australianprescriber.tg.org.au/articles/migraine-management.html"]]],
-[3,"SS","Assess plasma and urine osmolarity: calculate plasma osmolarity, understand osmolar gap, interpret urine specific gravity.",[["MDCalc — Serum osmolality/osmolarity","https://www.mdcalc.com/serum-osmolality-osmolarity"]]],
-[3,"SS","Correctly prescribe glucocorticoids in an emergency setting: list corticosteroid equivalents and prescribe in an unwell patient.",[["Gargya, Internal Medicine Journal 2016","https://www.ncbi.nlm.nih.gov/pubmed/26968598#"]]],
-[3,"SS","Request appropriate thyroid imaging: indications for Technetium pertechnetate and thyroid ultrasound.",[["Lee, Australian Family Physician 2012 — Thyroid scans","https://www.racgp.org.au/afp/2012/august/thyroid-scans/"]]],
-[3,"SS","Learn to calculate fracture risk (FRAX / Garvan tools).",[["FRAX WHO fracture risk calculator","https://www.sheffield.ac.uk/FRAX/tool.aspx?country=31"],["Garvan Institute fracture risk calculator","https://www.garvan.org.au/promotions/bone-fracture-risk/calculator/"]]],
-[3,"HSE","Evaluate global impact of leprosy as a leading cause of peripheral neuropathy in the developing world.",[["WHO Fact Sheet 2019 — Leprosy","https://www.who.int/en/news-room/fact-sheets/detail/leprosy"]]],
-[3,"HSE","Evaluate how discrimination impacts the health of the trans and gender diverse community in NSW.",[["ACON NSW 2019 — NSW Blueprint for TGD health","https://www.acon.org.au/wp-content/uploads/2019/04/ACON-TGD-Health-Blueprint-Booklet.pdf"]]],
-[3,"PD","Justify principles of assessing cost-effectiveness before approving new treatment, using multiple sclerosis as an example.",[["Broadley, MJA 2015 — New era of treatment for multiple sclerosis","https://www.mja.com.au/journal/2015/203/3/new-era-treatment-multiple-sclerosis"]]],
-[3,"PD","Formulate a strategy to support doctors in making a diagnosis of an uncommon condition, using motor neurone disease as an example.",[["MND Australia 2016 — MND Diagnostic Tool","https://www.mndcare.net.au/Documents/Red-Flags/MND_Diagnostic_Tool_FINAL.aspx"]]],
-[3,"PD","Formulate an effective strategy for communication between different parts of the health service.",[["HNE Healthpathways — Long-term therapeutic glucocorticoids patient info","https://hne.communityhealthpathways.org/files/patientinfo/LongTermTherapeuticGlucocorticoidsPI.pdf"]]],
-[4,"CP","Analyse clinical presentation (distribution and extra-articular manifestations), causes, investigations and management of non-inflammatory and inflammatory joint pathology — including septic arthritis, reactive arthritis, RA, gout, pseudogout, SLE-related arthritis and psoriatic arthritis.",[["Tidy, Patient Info 2017 — Acute Monoarthritis","https://patient.info/doctor/acute-monoarthritis"],["eTG Complete — Assessing peripheral musculoskeletal symptoms in adults","https://tgldcdp.tg.org.au.acs.hcn.com.au/viewTopic?topicfile=assessing-peripheral-musculoskeletal-symptoms-in-adults"],["RACGP Guideline — Management of Hip and Knee Osteoarthritis","https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/knee-and-hip-osteoarthritis"]]],
-[4,"CP","Assess and analyse: polymyalgia rheumatica, fibromyalgia, giant cell arteritis, polymyositis, dermatomyositis — presentation, causes, red flag features, investigations and management.",[]],
-[4,"CP","Assess and analyse in elderly patients: elder abuse (red flag features and types), malnutrition and vitamin deficiency, refeeding syndrome (including emergency management), falls, delirium (pharmacological and non-pharmacological strategies).",[]],
-[4,"CP","Assess symptoms and signs of dying including physical, psychological and spiritual dimensions; formulate management strategies for: agitation, dyspnoea, nausea, pain, bowel obstruction and seizures.",[["CEC — Last Days of Life Anticipatory Prescribing Recommendations 2017","http://www.cec.health.nsw.gov.au/__data/assets/pdf_file/0005/359339/LDOL-Anticipatory-Prescribing-Guide-April-2017.PDF"]]],
-[4,"CP","Explain and rationalise use or avoidance of investigations and medications in end-of-life care; evaluate appropriateness of therapeutic interventions based on goals of care, patient comfort and ethical considerations.",[["CEC — Guidance for Prescribing Last Days of Life Medicine 2017","https://www.cec.health.nsw.gov.au/__data/assets/pdf_file/0007/359269/LDOL-Toolkit-Implementation-Guide-Prescribing-Last-Days-of-Life-Medications.pdf"],["NSW CEC — Last Days of Life toolkit","https://www.cec.health.nsw.gov.au/improve-quality/teamwork-culture-pcc/person-centred-care/end-of-life/last-days-of-life"]]],
-[4,"SS","Analyse vasculitis disorders: clinical features and pathophysiology; list signs and symptoms; categorise by vessel size and organ affected.",[["ASCIA — Vasculitis disorders","https://www.allergy.org.au/images/pcc/ASCIA_PCC_Vasculitis_disorders_2019.pdf"]]],
-[4,"SS","Understand principles of analgesia prescribing with reference to the WHO analgesic ladder.",[["WHO — Cancer Pain Relief (analgesic ladder)","https://iris.who.int/bitstream/10665/43944/1/9241561009_eng.pdf"]]],
-[4,"SS","Explain anticipatory prescribing in palliative care: list medications and their use.",[["CEC — Last Days of Life Anticipatory Prescribing Recommendations 2017","http://www.cec.health.nsw.gov.au/__data/assets/pdf_file/0005/359339/LDOL-Anticipatory-Prescribing-Guide-April-2017.PDF"]]],
-[4,"SS","Critique strategies to prevent falls in and out of hospitals — environmental, pharmacological and rehabilitative approaches.",[]],
-[4,"HSE","Evaluate the cost of osteoarthritis in Australia and population-based health strategies.",[["University of Sydney 2018 — How to cut the $23 billion bill for osteoarthritis","https://sydney.edu.au/news-opinion/news/2018/11/28/how-to-cut-the--23-billion-bill-for-osteoarthritis.html"]]],
-[4,"HSE","Justify deprescribing of medication in the frail elderly.",[["NPS Medicinewise — Prescribing for frail older people (Hilmer and Gnjidic 2017)","https://www.nps.org.au/australian-prescriber/articles/prescribing-for-frail-older-people"]]],
-[4,"HSE","Describe principles of care from the NSW CEC 'Last Days of Life' toolkit.",[["NSW CEC — Last Days of Life","https://www.cec.health.nsw.gov.au/improve-quality/teamwork-culture-pcc/person-centred-care/end-of-life/last-days-of-life"]]],
-[4,"PD","Understand that not all diseases fit a specific pattern; describe how this impacts patients using systemic rheumatic diseases and overlap syndromes as an example.",[["UpToDate — Undifferentiated systemic rheumatic diseases and overlap syndromes","https://www.uptodate.com.acs.hcn.com.au/contents/image?imageKey=RHEUM%2F55672"]]],
-[4,"PD","Formulate a strategy to promote an evidence-based change in practice using prescribing opiates as an example.",[["Hunter New England Health 2020 — Reconsidering opioids","https://www.hnehealth.nsw.gov.au/__data/assets/pdf_file/0020/420644/Reconsidering_opioids_September_2020.pdf"]]],
-[4,"PD","Demonstrate how to approach a consultation with a patient with a life-limiting chronic disease in their last year of life; evaluate physical and psychological needs.",[["Caresearch — Palliative care knowledge network 2017","https://www.caresearch.com.au/caresearch/tabid/1507/Default.aspx#pep"]]],
-[4,"PD","Discuss the potential impact of working with severely unwell or dying patients; develop strategies to support junior doctors.",[["NSW Government — Your training and wellbeing matters: NSW JMO survey 2018","https://www.health.nsw.gov.au/workforce/culture/Documents/yts-2018-jmo.pdf"]]],
-[4,"PD","Read about caring for Aboriginal or Torres Strait Islander people through death and dying (Sad News, Sorry Business guidelines).",[]],
-[5,"CP","Analyse infectious aetiologies of sudden-onset diarrhoea with fever and abdominal pain; differentiate viral, bacterial and parasitic causes; compare clinical features, investigation and management; identify complications and red flag features.",[["HNE Healthpathways — Infectious gastroenteritis control: testing guide","https://hne.communityhealthpathways.org/files/Resources/Infectious%20Gastroenteritis%20Testing%20Guide.pdf"]]],
-[5,"CP","Define and distinguish fever of unknown origin from other febrile syndromes; describe common causes and clinical features; formulate appropriate initial investigation plan.",[]],
-[5,"CP","Evaluate clinical features, routes of transmission, risk factors and complications of respiratory viruses (COVID-19 and influenza A); interpret investigations in context of disease severity.",[["Jones, Cochrane Database 2012 — Antiviral therapy and public health interventions for influenza","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6464969/"]]],
-[5,"SS","Develop evidence-based management plan including antiviral therapy, supportive care and public health interventions (vaccination, isolation protocols).",[]],
-[5,"SS","Assess patients with infectious diarrhoea: identify red flag features indicating severe or complicated disease including systemic involvement and dehydration.",[]],
-[5,"CP","Analyse clinical features and underlying causes of recurrent or unusually severe infections in adults; evaluate appropriate investigations.",[]],
-[5,"CP","List and justify indications for HIV testing; describe clinical features of acute retroviral syndrome; categorise common opportunistic infections in HIV with low CD4 count.",[["ASHM 2015 — Decision making in PrEP – NSW","https://ashm.org.au/products/product/3000555592"]]],
-[5,"SS","Explain role and mechanism of PrEP and PEP; outline indications; discuss importance of patient education and opportunistic STI screening.",[["ASHM 2015 — Decision making in PrEP – NSW","https://ashm.org.au/products/product/3000555592"],["ASHM 2017 — Informed consent for HIV testing","http://testingportal.ashm.org.au/hiv/informed-consent-for-testing"],["NSW Health — STI/HIV Testing Tool","https://aci.health.nsw.gov.au/__data/assets/pdf_file/0009/286857/STI-HIV-Testing-Tool-online.pdf"]]],
-[5,"CP","Analyse clinical features and underlying causes of abnormal skin pigmentation and dermal plaques; evaluate and prioritise appropriate investigations.",[["NEJM 2013 — How to perform a punch biopsy of the skin","https://www.nejm.org/doi/full/10.1056/NEJMvcm1105849"]]],
-[5,"CP","Identify dermatological conditions associated with systemic disease; describe skin conditions associated with malignancy; describe management of non-resectable or metastatic melanomatous and non-melanomatous skin cancers.",[]],
-[5,"SS","Prioritise investigations for infectious gastroenteritis.",[["HNE Healthpathways — Infectious gastroenteritis testing guide","https://hne.communityhealthpathways.org/files/Resources/Infectious%20Gastroenteritis%20Testing%20Guide.pdf"]]],
-[5,"SS","Understand indications, contraindications and complications in performing a skin biopsy.",[["NEJM 2013 — How to perform a punch biopsy of the skin","https://www.nejm.org/doi/full/10.1056/NEJMvcm1105849"]]],
-[5,"PD","Describe pathophysiology for hypersensitivity reactions; outline investigation of suspected allergy and principles of desensitisation; understand role of genetic testing in drug reactions.",[["RACGP AFP 2013 — Adverse drug reactions","https://www.racgp.org.au/afp/2013/january-february/adverse-drug-reactions"]]],
-[5,"HSE","Critique strategies used to prepare for respiratory viral pandemics.",[["RACGP — Managing pandemic influenza in general practice","https://www.racgp.org.au/running-a-practice/practice-management/managing-emergencies-and-pandemics/managing-pandemics/managing-pandemic-influenza-in-general-practic-1"]]],
-[5,"HSE","Evaluate impact of HIV/AIDS as a major global health issue.",[["WHO Fact Sheet 2019 — HIV/AIDS","https://www.who.int/news-room/fact-sheets/detail/hiv-aids"]]],
-[5,"HSE","Evaluate contribution of skin conditions to the global burden of disease.",[["Karimkhani, JAMA Dermatology 2017","https://jamanetwork.com/journals/jamadermatology/fullarticle/2604831"]]],
-[5,"PD","Describe responsibility of medical practitioners to inform the public health unit of notifiable diseases.",[["NSW Health — Disease notification","https://www.health.nsw.gov.au/Infectious/Pages/notification.aspx"]]],
-[5,"PD","Describe best practice for informed consent when testing for HIV; outline clinician and patient obligations regarding a positive result; outline need for post-test counselling.",[["ASHM 2017 — Informed consent for HIV testing","http://testingportal.ashm.org.au/hiv/informed-consent-for-testing"],["NSW Health Public Health Act 2017","https://www.health.nsw.gov.au/phact/Pages/phanotification.aspx"]]],
-[5,"PD","Evaluate psychological impact of diseases visible to others, using vitiligo as an example.",[["Wittal, Australasian College of Dermatologists — A to Z of skin: Vitiligo","https://www.dermcoll.edu.au/atoz/vitiligo/"]]],
-[6,"CP","Analyse clinical features, investigations, staging and management principles of small cell and non-small cell lung cancer; describe pulmonary and extra-pulmonary manifestations, paraneoplastic syndromes and common sites of metastasis.",[["Cancer Australia 2012 — Investigating lung cancer: algorithm for GPs","https://canceraustralia.gov.au/sites/default/files/publications/lung-cancer-gp-guide-2012_509ae0cdd2e36.pdf"]]],
-[6,"CP","Analyse clinical features, common sites of metastasis, investigation/staging and management principles of colorectal carcinoma.",[["Cancer Council — Optimal care pathway for colorectal cancer 2016","https://www.cancer.org.au/content/ocp/quick/colorectal-cancer-quick-reference-guide-june2016.pdf"]]],
-[6,"CP","Compare clinical features, investigation/staging and management of breast cancer and prostate cancer.",[]],
-[6,"CP","Identify and describe clinical features, investigation and emergency management of oncological emergencies: spinal cord compression, pathological fractures, hypercalcaemia of malignancy, mediastinal compression, SVC obstruction.",[]],
-[6,"CP","Analyse: haemolytic anaemias (oxidative, AIHA), sickle cell disease, polycythaemia (primary and secondary), thrombocytosis (primary and secondary) — clinical features, causes, complications, investigations and management.",[["Life in the Fast Lane — Haemolytic anaemia","https://litfl.com/haemolytic-anaemia/"],["ASH — How I treat polycythaemia vera","https://ashpublications.org/blood/article/134/4/341/260695/How-I-treat-polycythemia-vera"]]],
-[6,"CP","Compare and contrast acute versus chronic leukaemias: clinical features, investigation, classification, staging and management.",[["American College of Pathologists — Initial Diagnostic Workup of Acute Leukemia","https://documents.cap.org/documents/acute-leukemia-pocket-guide.pdf"],["ASH Blood — How I treat chronic myelogenous leukaemia","https://ashpublications.org/blood/article/139/21/3138/476939/How-I-treat-chronic-phase-chronic-myelogenous"]]],
-[6,"CP","Analyse lymphoma and multiple myeloma: clinical features, classification, investigation, staging and management principles.",[["Aust J Gen Pract 2018 — Multiple myeloma: updated approach to management","https://www.ajgp.com.au"]]],
-[6,"CP","Evaluate causes of elevated ferritin and pancytopenia; formulate investigation plan to determine underlying aetiology.",[["Australian Red Cross Blood Service 2019 — High Ferritin App","https://highferritin.transfusion.com.au/education"],["RACGP AFP 2012 — Elevated serum ferritin: what should GPs know?","https://www.racgp.org.au/afp/2012/december/elevated-serum-ferritin"]]],
-[6,"SS","Outline investigation of symptoms and signs raising suspicion of cancer: red flag symptoms (haemoptysis, hoarse voice, change in bowel habit, blood in stool, unexplained anaemia, breast lump, dysphagia); describe current recommendations for lung cancer screening; list other potential causes and appropriate investigations.",[["Iversen Scheel, SJPHC 2015 — Investigating symptoms of possible cancer","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4750720/pdf/ipri-33-170.pdf"]]],
-[6,"SS","Recognise patients requiring cancer genetics assessment; understand who needs referral for genetic counselling.",[["NSW eviQ 2017 — GP referral guidelines for cancer genetics assessment","https://www.eviq.org.au/cancer-genetics/referral-guidelines/1147-general-practitioner-referral-guidelines-for"]]],
-[6,"SS","Compare and contrast mechanism of action and common side effect profiles of traditional chemotherapy and immunotherapy.",[]],
-[6,"SS","Differentiate causes of lymphadenopathy: characteristics of lymph nodes on examination; list causes of generalised, cervical, supraclavicular, axillary and inguinal lymphadenopathy; outline appropriate investigations.",[]],
-[6,"SS","Compare causes of combined hepatosplenomegaly with isolated hepatomegaly and splenomegaly.",[]],
-[6,"SS","Outline initial investigations of acute leukaemia.",[["American College of Pathologists — Initial Diagnostic Workup of Acute Leukemia","https://documents.cap.org/documents/acute-leukemia-pocket-guide.pdf"]]],
-[6,"HSE","Outline causes for unwarranted clinical variation in cancer survival across Australia; identify factors that could address 'Closing the Gap'.",[["Page, Internal Medicine Journal 2016 — Clinical variation in cancer survival across Australia","https://onlinelibrary-wiley-com.ezproxy.newcastle.edu.au/doi/pdf/10.1111/imj.12948"]]],
-[6,"HSE","Review current cancer screening programs in Australia.",[["Dept of Health — Screening for cancer","https://www.health.gov.au/topics/cancer/screening"]]],
-[6,"HSE","Justify management plan for vaccination and prophylactic antibiotics in a patient who has undergone splenectomy.",[["Looke, MJA 2012 — Splenectomy and sepsis","https://www.mja.com.au/journal/2012/196/9/splenectomy-and-sepsis"]]],
-[6,"PD","Formulate a strategy to support shared decision-making in cancer care or non-malignant medical conditions; reflect on own practice.",[["Hoffmann, MJA 2014 — Shared decision-making: what do clinicians need to know?","https://www.mja.com.au/journal/2014/201/1/shared-decision-making-what-do-clinicians-need-know-and-why-should-they-bother"]]],
-[5,"PD","Review the guidelines for the diagnosis and management of leprosy.",[["Guidelines for the Diagnosis, Management and Prevention of Leprosy 2023","https://www.who.int/publications/i/item/9789290227076"]]],
-[6,"PD","Review updated management guidelines for multiple myeloma.",[["Aust J Gen Pract 2018 — Multiple myeloma: updated approach to management","https://www.ajgp.com.au"]]],
-[6,"PD","Review causes and investigations of haemolytic anaemia.",[["Life in the Fast Lane — Haemolytic anaemia","https://litfl.com/haemolytic-anaemia/"]]],
-[6,"PD","Explore possible causes for a raised ferritin on the High Ferritin App.",[["Australian Red Cross Blood Service — High Ferritin App","https://highferritin.transfusion.com.au/education"],["RACGP AFP 2012 — Elevated serum ferritin: what should GPs know?","https://www.racgp.org.au/afp/2012/december/elevated-serum-ferritin"]]]
+[1,"SS","Describe the physiology of normal menstruation.",[],[]],
+[1,"SS","List and describe the common pathological causes of infrequent or absent periods.",[],[]],
+[1,"SS","Define amenorrhoea and oligomenorrhoea.",[],[]],
+[1,"SS","Define polycystic ovarian syndrome and explain its clinical manifestations in detail.",[],[]],
+[1,"SS","Define infertility and explain in detail the physiology of normal fertilization.",[],[]],
+[1,"SS","List and describe the common aetiologies of female and male infertility.",[],[]],
+[1,"CP","Describe the basic investigations in disorders of menstruation, contraception and infertility, and how to interpret and discuss the results.",[],["Professional Skills"]],
+[1,"CP","Formulate a differential diagnosis and basic management plan for common presentations.",[],["Professional Skills"]],
+[1,"CP","Describe the contraceptive options available and their advantages and disadvantages, including risks and failure rates.",[],["Professional Skills"]],
+[1,"CP","Demonstrate a discussion of contraceptive options with a person requesting fertility control.",[],["Professional Skills"]],
+[1,"CP","Briefly describe the treatment options for common causes of infertility.",[],["Professional Skills"]],
+[1,"CP","Describe the pathology, presentation and management of women presenting with abnormal uterine bleeding, pelvic pain, abnormal cervical screening, urinary incontinence, prolapse, infertility and vulval disorders.",[],["Professional Skills"]],
+[1,"CP","Describe the indications, challenges and range of approaches and contexts for performing pelvic examination, including speculum examination.",[],["Pelvic Examination"]],
+[1,"CP","Describe the terminology and rationale for pelvic examination used in communication with patients preparing for and during the examination.",[],["Pelvic Examination"]],
+[1,"CP","Describe and demonstrate the steps in the pelvic examination, including appropriate patient communication for each step.",[],["Pelvic Examination"]],
+[1,"HSE","List the incidence and prevalence of infertility and briefly describe the lifestyle, physical and environmental factors which may contribute.",[],[]],
+[1,"PD","Describe the ethical and legal principles and controversies relating to sexual counselling and contraceptive advice for adolescents, particularly confidentiality versus the potential that an adolescent could be at risk of harm.",[],[]],
+[1,"CP","Abnormal uterine bleeding (PALM COEIN).",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Amenorrhoea.",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Polycystic ovarian syndrome.",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Pelvic pain.",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Endometriosis.",[],["CBL", "Disorders of Menstruation"]],
+[1,"SS","Normal conception and implantation.",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Infertility.",[],["CBL", "Disorders of Menstruation"]],
+[1,"CP","Evaluation of the infertile couple.",[],["SDS"]],
+[2,"SS","Describe the cardiovascular and respiratory changes during pregnancy.",[],[]],
+[2,"SS","Define how pregnancy is diagnosed.",[],[]],
+[2,"SS","Describe the normal anatomical and physiological changes in early pregnancy (conception, implantation, placental development, hormones).",[],[]],
+[2,"SS","List the possible causes for bleeding in early pregnancy and briefly describe the pathological processes that lead to bleeding.",[],[]],
+[2,"SS","Describe the pathophysiology of the different types of miscarriage and ectopic pregnancy.",[],[]],
+[2,"SS","List the diagnostic criteria for ectopic pregnancy.",[],[]],
+[2,"SS","Outline the long-term implications of a miscarriage or ectopic pregnancy.",[],[]],
+[2,"SS","Describe the pathology for common and important obstetric emergencies including hypertensive crisis, cord prolapse, shoulder dystocia, post-partum haemorrhage, maternal collapse and ectopic pregnancy.",[],[]],
+[2,"CP","Perform an accurate, problem-oriented, tactful antenatal examination including abdominal inspection, palpation, and description of lie/position and levels of engagement.",[],["Professional Skills"]],
+[2,"CP","Demonstrate accurate measurement of symphyseal fundal height and plot it on a customised growth chart.",[],["Professional Skills"]],
+[2,"CP","Auscultate fetal heart sounds and measure fetal heart rate.",[],["Professional Skills"]],
+[2,"CP","Perform urinalysis and interpret the results on an antenatal patient.",[],["Professional Skills"]],
+[2,"CP","Perform a urinary hCG test and describe the causes of false positive and negative results.",[],["Professional Skills"]],
+[2,"CP","Interpret and integrate history and examination findings to arrive at appropriate diagnoses and differential diagnoses in early pregnancy.",[],["Professional Skills"]],
+[2,"CP","Identify 'high risk' pregnancies from information obtained during the antenatal booking visit.",[],["Professional Skills"]],
+[2,"CP","Formulate a plan addressing the investigation and management of common antenatal problems.",[],["Professional Skills"]],
+[2,"CP","Interpret the results of screening tests for fetal abnormality, ultrasound assessment for fetal wellbeing, and routine maternal antenatal blood tests and microbiology.",[],["Professional Skills"]],
+[2,"CP","Explain the results of these tests to a patient and their family.",[],["Professional Skills"]],
+[2,"CP","Demonstrate an enquiry strategy to distinguish between the different causes of miscarriage and ectopic pregnancy (Hx, Ex, Ix).",[],["Professional Skills"]],
+[2,"CP","List the investigations indicated when bleeding complicates early pregnancy.",[],["Professional Skills"]],
+[2,"CP","Describe the early management of suspected ectopic pregnancy or miscarriage in an emergency setting.",[],["Professional Skills"]],
+[2,"CP","Describe the goals for antenatal care: preserving normality, intervening if an anomaly is detected, and minimising morbidity and mortality.",[],["SIM Routine Care"]],
+[2,"CP","Describe the timeline and care providers involved in antenatal care (including the GP prior to conception).",[],["SIM Routine Care"]],
+[2,"CP","Describe the timing and role of imaging and other investigations in antenatal care or 'screening'.",[],["SIM Routine Care"]],
+[2,"CP","Demonstrate taking a detailed antenatal history at the booking visit.",[],["SIM Routine Care"]],
+[2,"CP","Demonstrate the ability to calculate the estimated date of delivery (EDD).",[],["SIM Routine Care"]],
+[2,"CP","Demonstrate knowledge of routine antenatal screening (blood tests and ultrasound) and when to request them.",[],["SIM Routine Care"]],
+[2,"CP","Become familiar with the national midwifery guidelines for consultation and referral (ACMI 2008).",[],["SIM Routine Care"]],
+[2,"CP","Understand and use an antenatal record.",[],["SIM Routine Care"]],
+[2,"CP","Recognise the importance of good communication in an antenatal visit.",[],["SIM Routine Care"]],
+[2,"CP","Describe the key principles and language used in vaginal examination, preparation, recording of findings, and ethical and effective examination technique.",[],["Vaginal Examination"]],
+[2,"CP","Demonstrate a pelvic examination using appropriate techniques (including communication).",[],["Vaginal Examination"]],
+[2,"HSE","Describe the important statistics for current health risks in pregnancy including maternal death and fetal death.",[],[]],
+[2,"HSE","Describe the association between birth weight (high and low) and other pathologies including cardiovascular disease, cancer and asthma.",[],[]],
+[2,"HSE","List the aetiologies of miscarriage and ectopic pregnancy, stating the prevalence for each.",[],[]],
+[2,"PD","Explain the role of prenatal counselling regarding the risk of genetic abnormalities in offspring, particularly where there is concern of a serious inheritable condition.",[],[]],
+[2,"CP","Ultrasound assessment of pregnancy.",[],["CBL", "Early Pregnancy Complications"]],
+[2,"CP","Antenatal care planning.",[],["CBL", "Early Pregnancy Complications"]],
+[2,"CP","Bleeding in early pregnancy.",[],["CBL", "Early Pregnancy Complications"]],
+[2,"CP","Miscarriage.",[],["CBL", "Early Pregnancy Complications"]],
+[2,"CP","Ectopic pregnancy.",[],["CBL", "Early Pregnancy Complications"]],
+[3,"SS","Briefly describe the pathophysiology of the different causes of small fundal height.",[],[]],
+[3,"SS","Explain in detail the mechanism for producing amniotic fluid, including the factors which can cause it to be increased or reduced.",[],[]],
+[3,"SS","Define intrauterine growth restriction (IUGR).",[],[]],
+[3,"SS","List the maternal, uteroplacental and fetal causes of IUGR.",[],[]],
+[3,"SS","List and briefly describe each method used for maternal and fetal monitoring in the third trimester.",[],[]],
+[3,"SS","List the risks associated with IUGR and briefly describe how the timing and location of delivery can impact these.",[],[]],
+[3,"SS","Describe the appropriate clinical advice for a patient smoking during pregnancy.",[],[]],
+[3,"CP","Formulate a differential diagnosis and basic management plan for common obstetric conditions managed by a new graduate medical practitioner.",[],["Professional Skills"]],
+[3,"CP","Describe the normal scanning performed in pregnancy in the 1st, 2nd and 3rd trimesters.",[],["Professional Skills"]],
+[3,"CP","Demonstrate the ability to interpret a CTG from an antenatal patient and the common blood tests requested on antenatal and postnatal women.",[],["Professional Skills"]],
+[3,"CP","Assess a woman's level of knowledge, information needs and perspective on her pregnancy, screening tests and possible fetal abnormalities.",[],["Interactional Skills"]],
+[3,"CP","Discuss the options for antenatal screening in language appropriate to the woman and her needs.",[],["Interactional Skills"]],
+[3,"CP","Explain the results of antenatal screening tests in a clear and coherent manner.",[],["Interactional Skills"]],
+[3,"CP","Discuss the options, where appropriate, for diagnostic testing after receiving screening results.",[],["Interactional Skills"]],
+[3,"CP","Explain the results of diagnostic tests in a clear and empathic manner.",[],["Interactional Skills"]],
+[3,"CP","Discuss the options after a diagnosis of fetal abnormality, including continuation of pregnancy, support groups and termination.",[],["Interactional Skills"]],
+[3,"CP","Demonstrate awareness of the emotional impact of antenatal screening and possible fetal abnormality through empathy and sensitive language.",[],["Interactional Skills"]],
+[3,"CP","Demonstrate the appropriate use of a patient decision aid where indicated.",[],["Interactional Skills"]],
+[3,"CP","Demonstrate key aspects of establishing a trusting relationship with an Aboriginal or Torres Strait Islander patient.",[],["Aboriginal & TSI Health"]],
+[3,"CP","Demonstrate gauging acceptability of discussing sensitive women's health issues such as cervical cancer screening (seek permission).",[],["Aboriginal & TSI Health"]],
+[3,"CP","Demonstrate explaining a procedure in non-medical language to an Indigenous woman, including the benefits versus risks of not engaging in treatment.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Describe the prevalence/incidence of cancer and cancer screening and contrast rates in Indigenous and non-Indigenous populations.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Discuss barriers and possible enablers to screening in Indigenous women.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Briefly describe the cultural factors that influence health and health-related behaviour in women.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Briefly describe the key indicators for maternal and perinatal Indigenous health.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Discuss the impact of culture on attitudes to pregnancy and birth.",[],["Aboriginal & TSI Health"]],
+[3,"HSE","Describe the principles of antenatal care in terms of prevention and risk modification.",[],[]],
+[3,"PD","Describe the legal status of termination of pregnancy and the basis of ethical controversy, with awareness that antenatal testing may identify abnormalities leading to consideration of termination.",[],["Evidence Based Antenatal Care"]],
+[3,"CP","Assessment of fetal wellbeing.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"SS","Causes of placental dysfunction.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"SS","Factors influencing amniotic volume.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"SS","Normal fetal growth and development.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"CP","Impact of hypertension on pregnancy.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"CP","Impact of diabetes on pregnancy.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"CP","Infections in pregnancy.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"HSE","Maternal and perinatal health in Indigenous women.",[],["CBL", "Abnormal Fetal Growth"]],
+[3,"CP","Preterm birth and twin pregnancy.",[],["SDS"]],
+[4,"SS","Define the common terms describing the mechanisms and anatomy of normal labour (e.g. effacement, dilation, presentation, positions).",[],[]],
+[4,"SS","Define and briefly describe the stages and mechanisms of normal childbirth.",[],[]],
+[4,"SS","Briefly describe the normal maternal physiological changes that occur in labour.",[],[]],
+[4,"SS","Describe the physiology of parturition, including the onset of labour and fetal control of labour.",[],[]],
+[4,"SS","Describe the disorders of labour (prolonged latent phase, primary dysfunctional labour, secondary arrest).",[],[]],
+[4,"CP","Briefly describe each of the methods for monitoring fetal wellbeing in labour (CTG, fetal scalp sampling).",[],["Professional Skills"]],
+[4,"CP","Perform and document routine intrapartum observations and care.",[],["Professional Skills"]],
+[4,"CP","Describe the different types of decelerations in CTGs and explain which are pathological.",[],["Professional Skills"]],
+[4,"CP","Demonstrate the ability to interpret a partogram and intrapartum CTG.",[],["Professional Skills"]],
+[4,"CP","List the principles of active management of labour.",[],["Professional Skills"]],
+[4,"CP","Describe the approach to management of obstetric emergencies: antepartum haemorrhage, primary postpartum haemorrhage, cord prolapse, shoulder dystocia, severe preeclampsia and maternal collapse.",[],["Professional Skills"]],
+[4,"CP","Perform, under supervision, a normal vaginal delivery.",[],["Professional Skills"]],
+[4,"CP","Demonstrate personal protective equipment and infection control principles in the setting of labour.",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Work effectively within an interprofessional team in the setting of labour.",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Demonstrate effective communication skills in obstetric emergency scenarios.",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Assist in a normal delivery and an emergency birth (shoulder dystocia).",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Demonstrate knowledge of management of pre-eclampsia and post-partum haemorrhage.",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Demonstrate knowledge of how to respond in deteriorating situations in labour.",[],["SIM Obstetric Emergencies"]],
+[4,"CP","Define post-dates / post-term pregnancy.",[],["Interventions in Labour"]],
+[4,"CP","Briefly describe the potential fetal effects of prolonged pregnancy.",[],["Interventions in Labour"]],
+[4,"CP","Briefly describe the common reasons for failure to progress adequately in the first and second stages of labour in nulliparous and multiparous women.",[],["Interventions in Labour"]],
+[4,"CP","Outline a plan for the management of slow progress in labour.",[],["Interventions in Labour"]],
+[4,"CP","Briefly describe the common and important interventions in labour (hydration, one-to-one care, pain relief, mobilisation, amniotomy, labour augmentation).",[],["Interventions in Labour"]],
+[4,"CP","Briefly describe the indications and methods for induction of labour.",[],["Interventions in Labour"]],
+[4,"CP","List the indications for operative delivery.",[],["Interventions in Labour"]],
+[4,"CP","List the risks associated with each mode of operative delivery for mother and fetus.",[],["Interventions in Labour"]],
+[4,"CP","Describe the key principles of perineal laceration and current management guidelines.",[],["Perineal Repair"]],
+[4,"CP","Demonstrate the steps for examining for a perineal tear.",[],["Perineal Repair"]],
+[4,"CP","Demonstrate perineal repair on simulation.",[],["Perineal Repair"]],
+[4,"CP","Assessment of fetal wellbeing.",[],["CBL", "Management of Labour"]],
+[4,"CP","Management of normal and abnormal labour.",[],["CBL", "Management of Labour"]],
+[4,"CP","Instrumental birth.",[],["CBL", "Management of Labour"]],
+[4,"CP","Caesarean birth.",[],["CBL", "Management of Labour"]],
+[4,"CP","Obstetric emergencies.",[],["CBL", "Management of Labour"]],
+[4,"CP","Prolonged pregnancy.",[],["CBL", "Management of Labour"]],
+[4,"CP","Induction of labour.",[],["CBL", "Management of Labour"]],
+[4,"CP","Stillbirth.",[],["CBL", "Management of Labour"]],
+[4,"CP","Genital tract trauma.",[],["CBL", "Management of Labour"]],
+[4,"CP","Medical disorders of pregnancy: physiology of normal pregnancy and the impact of pre-existing medical disease on pregnancy.",[],["SDS"]],
+[5,"SS","Outline the structure and function of the lower urinary tract.",[],[]],
+[5,"SS","Briefly describe the local and central mechanisms that maintain urinary continence in the female.",[],[]],
+[5,"SS","Explain in detail the mechanism of normal micturition.",[],[]],
+[5,"SS","List the types and basic pathology of urinary incontinence, linking the specific symptoms which accompany each type.",[],[]],
+[5,"SS","Briefly describe the pathological features of detrusor instability.",[],[]],
+[5,"SS","Define and briefly describe the pathology of uterine and vaginal prolapse.",[],[]],
+[5,"SS","List the anatomical structures which normally support the uterus and upper vagina.",[],[]],
+[5,"SS","Briefly describe the effect of pregnancy and childbirth on the pelvic floor.",[],[]],
+[5,"SS","List the symptoms of prolapse and briefly describe the mechanisms causing each.",[],[]],
+[5,"CP","Briefly describe the indications, key features and complications of gynaecological procedures: colposcopy, hysteroscopy, laparoscopy, hysterectomy, pelvic floor repair and evacuation of retained products of conception.",[],["Professional Skills"]],
+[5,"CP","Demonstrate a detailed knowledge of the management of common gynaecological conditions, including the use of appropriate physical therapies.",[],["Professional Skills"]],
+[5,"CP","Perform an accurate, problem-oriented, tactful gynaecological examination.",[],["Professional Skills"]],
+[5,"CP","Interpret and integrate history and examination findings to arrive at an appropriate diagnosis and differential diagnosis.",[],["Professional Skills"]],
+[5,"CP","Demonstrate detailed knowledge of gynaecological conditions whose management current practice places within the responsibility of new graduate medical practitioners.",[],["Professional Skills"]],
+[5,"CP","Explain in detail the investigation and management of urinary incontinence.",[],["Professional Skills"]],
+[5,"CP","Briefly describe how prolapse is diagnosed and the treatment options available.",[],["Professional Skills"]],
+[5,"CP","Describe the roles of emergency staff, sexual assault service counsellors and forensic examiners in cases of sexual assault.",[],["Sexual Assault"]],
+[5,"CP","Describe the approach for all health professionals to a victim of sexual assault, including communication, validation, support and symptom management.",[],["Sexual Assault"]],
+[5,"HSE","Describe the type, cycle, statistics and presentations of domestic violence.",[],["Domestic Violence"]],
+[5,"HSE","Describe reasons why incidents don't get reported and how to ask carefully and appropriately.",[],["Domestic Violence"]],
+[5,"HSE","Describe approaches to dealing with domestic violence including autonomy, legal requirements, safety (including child safety) and support services.",[],["Domestic Violence"]],
+[5,"PD","Demonstrate obtaining informed consent for surgical procedures in gynaecology.",[],[]],
+[5,"CP","Menopause.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Pelvic organ prolapse.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Urinary incontinence.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Chronic pelvic pain.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","HPV related disease.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Vulval disease.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Ovarian masses.",[],["CBL", "Prolapse & Incontinence"]],
+[5,"CP","Gynaecological assessment of the upper and lower genital tract, including common gynaecological malignancies.",[],["SDS"]],
+[6,"SS","Define the term 'puerperium'.",[],[]],
+[6,"SS","Briefly describe and explain in detail the normal physiological changes that occur in the puerperium.",[],[]],
+[6,"SS","Briefly describe each of the common complications of Caesarean section.",[],[]],
+[6,"SS","Briefly describe the role of the 6-week postnatal check.",[],[]],
+[6,"SS","Briefly describe the emotional changes that occur during the postnatal period and the common mental health problems.",[],[]],
+[6,"SS","List the incidence of mental health problems in pregnancy and the puerperium.",[],[]],
+[6,"SS","Describe the teratogenic and embryotoxic mechanisms of common medications in pregnancy (spontaneous abortion, dysmorphogenicity, fetal distress, altered placental blood flow).",[],[]],
+[6,"SS","Describe the factors influencing the level of placental transfer of medications (molecular weight, lipid solubility, pH difference, albumin levels, gestational age).",[],[]],
+[6,"SS","Describe common examples of medications with pharmacological risk more common in the 2nd and 3rd trimesters.",[],[]],
+[6,"SS","Describe common examples of medications with dysmorphogenic risk, greatest in the 1st trimester.",[],[]],
+[6,"SS","List sources of reliable information for medications safe to prescribe in pregnancy.",[],[]],
+[6,"SS","Compare and contrast the microbiology, transmission characteristics and natural history of important STIs: Chlamydia trachomatis, Neisseria gonorrhoeae, syphilis, HSV 1/2 and HIV.",[],[]],
+[6,"SS","Discuss the laboratory techniques used in the diagnosis of STIs (gram stain, culture, antibiotic sensitivity analysis, western blot, ELISA, PCR, serology).",[],[]],
+[6,"CP","Explain in detail how women at risk of postnatal mental health problems can be identified in the antenatal period.",[],["Professional Skills"]],
+[6,"CP","Briefly describe each of the management options for common mental health problems in the puerperium.",[],["Professional Skills"]],
+[6,"CP","Perform female catheterization.",[],["Theatres"]],
+[6,"CP","Demonstrate correct 'scrub-up' technique in the operating theatre.",[],["Theatres"]],
+[6,"CP","Demonstrate appropriate postoperative assessment of a patient following an obstetric or gynaecological procedure.",[],["Theatres"]],
+[6,"CP","Describe the management of common and important postoperative complications.",[],["Theatres"]],
+[6,"CP","Describe the common symptoms and signs of the presentation of gynaecology emergencies.",[],["Theatres"]],
+[6,"CP","Describe how to assess bleeding and pain in early pregnancy and the clinical reasoning for differential diagnoses.",[],["Theatres"]],
+[6,"CP","Describe the management options for stable versus unstable ectopic pregnancy and early pregnancy loss.",[],["Theatres"]],
+[6,"CP","Describe the pathophysiological processes that can be responsible for lower abdominal pain.",[],["Theatres"]],
+[6,"CP","Describe the presentation, pathophysiology and management of pelvic inflammatory disease.",[],["Theatres"]],
+[6,"CP","Describe the presentation, pathophysiology and management of ovarian cysts and ovarian torsion.",[],["Theatres"]],
+[6,"CP","Describe the common pathologies presenting as a lump in gynaecological emergencies.",[],["Theatres"]],
+[6,"CP","Approach to the patient presenting after unprotected sex, including assessment for HIV post-exposure prophylaxis (PEP).",[],["Sexual Health"]],
+[6,"CP","Approach to dysuria, urethral discharge and genital ulcer presentations.",[],["Sexual Health"]],
+[6,"HSE","Explain in detail the public health implications of postnatal mental health problems.",[],[]],
+[6,"CP","Normal puerperium.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Care after caesarean birth.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Puerperal sepsis.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Secondary postpartum haemorrhage.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Lactation and breast feeding.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Psychiatric disorders.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Postnatal mental health.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"HSE","Maternal mortality.",[],["CBL", "Complications of Puerperium & Mental Health"]],
+[6,"CP","Sexual health.",[],["CBL", "Complications of Puerperium & Mental Health"]]
 ];
 
-const COMPLEXITY=[3,3,3,2,2,3,2,3,1,1,1,2,2,1,1,2,1,1,2,2,1,1,3,2,2,3,3,2,3,2,2,3,2,2,1,2,1,1,1,1,2,2,2,2,3,2,2,3,3,3,3,3,2,2,2,2,1,1,2,1,1,1,1,1,1,2,1,1,3,3,3,3,2,2,1,2,1,1,1,1,1,2,2,1,1,3,2,2,2,1,2,2,2,2,2,1,1,2,2,1,1,1,2,1,3,2,3,3,3,3,3,2,2,1,2,2,1,1,2,1,2,2,1,1,1,1];
-const DEPRECATED_LP_IDS=[15];
-const ALL_LPS=RAW.map((r,i)=>({id:i,topic:r[0],col:r[1],text:r[2],links:r[3]||[],complexity:COMPLEXITY[i]||2})).filter(l=>!DEPRECATED_LP_IDS.includes(l.id));
+const COMPLEXITY=[2,2,1,2,2,2,2,3,2,2,2,3,2,1,2,2,3,3,2,3,2,3,2,3,2,2,1,2,2,3,2,2,3,2,2,1,1,2,3,2,3,3,2,3,2,3,2,2,2,2,1,2,1,1,1,2,2,2,2,2,2,2,2,3,3,3,2,3,1,2,2,2,2,3,2,3,2,2,2,2,2,3,2,1,2,2,2,2,2,2,2,2,2,3,3,2,2,2,3,3,3,2,3,1,2,2,2,2,2,2,3,3,2,3,2,1,2,2,2,3,3,1,2,2,3,2,2,2,2,2,2,2,3,3,2,2,3,2,2,3,2,3,2,2,3,2,2,2,2,2,2,3,3,2,3,3,3,2,2,2,2,2,2,2,3,3,3,2,2,2,3,3,1,2,2,1,2,2,3,3,2,2,1,3,2,2,2,1,1,2,2,2,3,3,2,3,3,2,2,2,2,2,2,3,3,2,3,3,2,2];
+
+const DEPRECATED_LP_IDS=[];
+const ALL_LPS=RAW.map((r,i)=>({id:i,topic:r[0],col:r[1],text:r[2],links:r[3]||[],complexity:COMPLEXITY[i]||2,tags:r[4]||[]})).filter(l=>!DEPRECATED_LP_IDS.includes(l.id));
 const CANONICAL_LP_BY_ID=Object.fromEntries(ALL_LPS.map(l=>[l.id,l]));
 
 function migrateLpCatalog(st){
@@ -148,6 +234,8 @@ function migrateLpCatalog(st){
     ['topic','col','text','complexity'].forEach(k=>{if(lp[k]!==src[k]){lp[k]=src[k];touched=true;}});
     const links=JSON.stringify(lp.links||[]),srcLinks=JSON.stringify(src.links||[]);
     if(links!==srcLinks){lp.links=src.links;touched=true;}
+    const tags=JSON.stringify(lp.tags||[]),srcTags=JSON.stringify(src.tags||[]);
+    if(tags!==srcTags){lp.tags=src.tags;touched=true;}
     return touched;
   };
   const filterDeprecated=lps=>{
@@ -182,28 +270,7 @@ function migrateLpCatalog(st){
 }
 
 // Additional readings: [topic, title, url]
-const ADDITIONAL=[
-  [1,"Ling, Medicine Today 2015 — Justify rationalising investigations for palpitations","https://medicinetoday.com.au/sites/default/files/cpd/MT2015-10-043-LING.pdf"],
-  [2,"GESA — Patient information resources (examples of health literacy communication)","https://www.gesa.org.au/education/patient-resources/"],
-  [2,"UpToDate — Glomerular disease: evaluation and differential diagnosis in adults","https://www.uptodate.com.acs.hcn.com.au/contents/image?imageKey=NEPH%2F113287"],
-  [2,"NPS Medicinewise, Australian Prescriber 2007 — Prescribing in renal disease","https://www.nps.org.au/australian-prescriber/articles/prescribing-in-renal-disease"],
-  [3,"NICE Epilepsy overview 2019 — Pharmacological agents to terminate and prevent seizures","https://pathways.nice.org.uk/pathways/epilepsy"],
-  [3,"Australian Family Physician 2003 — Fatigue as a presenting symptom of endocrine disease","https://www.racgp.org.au/getattachment/feb1699f-8738-46d9-9c2c-c7af23e0eb85/attachment.aspx"],
-  [3,"Ng Tang Fui, Australian Family Physician 2014 — Assessment and management of androgen deficiency","https://www.racgp.org.au/afp/2014/may/male-androgen-disorders/"],
-  [3,"Lee, Australian Family Physician 2012 — Thyroid scans: indications for Technetium pertechnetate and ultrasound","https://www.racgp.org.au/afp/2012/august/thyroid-scans/"],
-  [3,"MDCalc — Serum osmolality / osmolarity calculator","https://www.mdcalc.com/serum-osmolality-osmolarity"],
-  [4,"UpToDate — Undifferentiated systemic rheumatic diseases and overlap syndromes","https://www.uptodate.com.acs.hcn.com.au/contents/image?imageKey=RHEUM%2F55672"],
-  [4,"Agency for Clinical Innovation 2013 — Preventative strategies for delirium","https://aci.health.nsw.gov.au/__data/assets/pdf_file/0003/181623/Delirium-Prevention.pdf"],
-  [4,"Queensland Health — Sad News, Sorry Business: Guidelines for caring for Aboriginal and Torres Strait Islander people through death and dying","https://www.health.qld.gov.au/__data/assets/pdf_file/0023/151736/sorry_business.pdf"],
-  [5,"Australian Family Physician 2012 — Case report: skin lesion and fever of unknown origin","https://www.racgp.org.au/afp/2012/januaryfebruary/a-skin-lesion-and-fever-of-unknown-origin/"],
-  [5,"RACGP — Managing pandemic influenza in general practice","https://www.racgp.org.au/running-a-practice/practice-management/managing-emergencies-and-pandemics/managing-pandemics/managing-pandemic-influenza-in-general-practic-1"],
-  [5,"ASHM — HIV management in Australasia 2016","http://hivmanagement.ashm.org.au/"],
-  [5,"Australian STI Management Guidelines","https://sti.guidelines.org.au/sexually-transmissible-infections/hiv/"],
-  [5,"Grillo, Australian Family Physician 2012 — Skin rash associated with limb weakness","https://www.racgp.org.au/afp/2012/october/skin-rash-associated-with-limb-weakness/"],
-  [5,"Guidelines for the Diagnosis, Management and Prevention of Leprosy 2023","https://www.who.int/publications/i/item/9789290227076"],
-  [6,"Dept of Health — Current cancer screening programs in Australia","https://www.health.gov.au/topics/cancer/screening"],
-  [6,"Morton, Australian Family Physician 2013 — Case: weight loss and lymphadenopathy","https://www.racgp.org.au/afp/2013/august/weight-loss-and-lymphadenopathy/"]
-];
+const ADDITIONAL=[];
 const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 const addDays=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r;};
@@ -218,8 +285,8 @@ function dsNow(){
   const now=new Date();
   return threshold>0&&now.getHours()<threshold?ds(addDays(now,-1)):ds(now);
 }
-const save=s=>{try{localStorage.setItem('jmp2026_v3',JSON.stringify(s));}catch(e){}};
-const load=()=>{try{const r=localStorage.getItem('jmp2026_v3');return r?JSON.parse(r):null;}catch(e){return null;}};
+const save=s=>{try{localStorage.setItem('obgyn2026_v3',JSON.stringify(s));}catch(e){}};
+const load=()=>{try{const r=localStorage.getItem('obgyn2026_v3');return r?JSON.parse(r):null;}catch(e){return null;}};
 
 let state=null,activeTab='Dashboard',selTopics=new Set([1,2,3,4,5,6]);
 const openNotes=new Set(); // track which LP note dropdowns are open
@@ -467,7 +534,7 @@ function render(){
   if(!state){app.innerHTML=renderSetup();upPrev();initDragDrop();return;}
   const tabs=['Dashboard','Study','Calendar','Progress','History','Notes','Search','Settings'];
   const modal=state.viewingDay?renderViewModal():state.pendingResolve?renderResolvePopup():'';
-  app.innerHTML=`${modal}<div class="header"><div class="header-title">JMP Study Planner</div><div class="header-sub">${state.allLPs.length} learning points <span class="header-eyebrow" style="margin-left:6px;margin-bottom:0;vertical-align:1px">Year 4 · Medicine</span></div></div>
+  app.innerHTML=`${modal}<div class="header"><div class="header-title">JMP Study Planner</div><div class="header-sub">${state.allLPs.length} learning points <span class="header-eyebrow" style="margin-left:6px;margin-bottom:0;vertical-align:1px">Year 4 · O&amp;G</span></div></div>
   <div class="tabs">${tabs.map(t=>`<button class="tab${activeTab===t?' active':''}" onclick="sw('${t}')">${t}</button>`).join('')}<button onclick="showOnboarding()" title="Show intro" aria-label="Show intro" style="margin-left:auto;align-self:center;width:18px;height:18px;border-radius:50%;background:#f3f4f6;color:#9ca3af;border:none;font-size:11px;font-weight:500;cursor:pointer;padding:0;line-height:18px;font-family:inherit;margin-bottom:0">?</button></div>
   <div id="tc">${renderTab()}</div>
   ${renderQuoteFooter()}`;
@@ -549,7 +616,7 @@ function renderSetup(){
   const owlPills=owlPresets.map(([h,lbl])=>`<button type="button" class="setup-pill${h===0?' on':''}" data-owl="${h}" onclick="setOwl(${h})">${lbl}</button>`).join('')+`<button type="button" class="setup-pill" id="owlCustomPill" onclick="setOwlCustom()">Custom…</button>`;
 
   return `<div class="setup-hero">
-    <div class="setup-hero-badge">📘 Year 4 Medicine · ${ALL_LPS.length} learning points <span class="badge bp" style="margin-left:2px">Medicine</span></div>
+    <div class="setup-hero-badge">📘 Year 4 Obstetrics & Gynaecology · ${ALL_LPS.length} learning points <span class="badge bp" style="margin-left:2px">O&G</span></div>
     <h1 class="setup-hero-title">Let's plan your study</h1>
     <p class="setup-hero-sub">A few quick questions and we'll spread your learning points across the days you have until your exam.</p>
   </div>
@@ -664,7 +731,7 @@ function renderSetup(){
   <div id="se" style="display:none" class="alert danger"></div>
   <button class="setup-start" onclick="startPlan()">Start studying →</button>
   <div class="setup-import">Already have a progress file? <label>Import it<input type="file" accept=".json" onchange="importProgress(this)" style="display:none"/></label></div>
-  <div style="text-align:center;margin-top:14px;font-size:10px;color:var(--gray-300)">Last updated 22 May 2026</div>`;
+  <div style="text-align:center;margin-top:14px;font-size:10px;color:var(--gray-300)">Last updated 15 June 2026</div>`;
 }
 
 function bumpBuf(d){
@@ -804,7 +871,9 @@ function upPrev(){
   if(s&&d&&pd(s)<pd(d)){
     const days=Math.max(1,diffDays(pd(s),addDays(pd(d),-b-1)));
     const perDay=Math.ceil(lps.length/days);
-    const tone=perDay>5?'danger':perDay===5?'warn':null;
+    // O&G has more LPs than Medicine but they're individually simpler, so the
+    // comfortable daily load is higher: warn at 7-8/day, heavy only above 8.
+    const tone=perDay>8?'danger':perDay>=7?'warn':null;
     if(pvBox&&tone)pvBox.classList.add(tone);
     const note=[
       b>0?`Finishing ${b} day${b!==1?'s':''} before your exam`:null,
@@ -1131,7 +1200,7 @@ function renderViewModal(){
     const m=getMastery(lp.id);
     return`<div class="lp-item">
       <div class="lp-text">${lp.text}</div>
-      <div class="lp-meta">${TNAMES[lp.topic-1]} · ${COLS[lp.col]}</div>
+      <div class="lp-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">${TNAMES[lp.topic-1]} · ${COLS[lp.col]}${tagsHtml(lp)}</div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:5px">
         <div style="width:8px;height:8px;border-radius:50%;background:${TL_COLOR[m]};flex-shrink:0"></div>
         <span style="font-size:11px;color:var(--gray-500)">${TL_LABEL[m]}</span>
@@ -1256,6 +1325,18 @@ function tlGroup(lp,sessionDate,noteBtn){
   </div><div style="display:flex;align-items:center">${snoozeHtml}<div style="margin-left:auto;display:flex;align-items:center;gap:2px">${flagBtn(lp)}${noteBtn||''}</div></div>`;
 }
 
+function tagsHtml(lp){
+  const tags=lp.tags||[];
+  if(!tags.length) return '';
+  const isCbl=tags.includes('CBL'),isSds=tags.includes('SDS');
+  const extras=tags.filter(t=>t!=='CBL'&&t!=='SDS'); // CBL case name, or column subtopics
+  const out=[];
+  if(isCbl) out.push(`<span class="lp-tag lp-tag-cbl">🔥 CBL${extras.length?' · '+extras.join(', '):''}</span>`);
+  if(isSds) out.push(`<span class="lp-tag lp-tag-sds">SDS</span>`);
+  if(!isCbl) extras.forEach(t=>out.push(`<span class="lp-tag lp-tag-sub">${t}</span>`));
+  return out.join('');
+}
+
 function lpCard(lps,editable,addlReadings,sessionDate){
   const today=dsNow();
   const session=sessionDate||today;
@@ -1272,7 +1353,7 @@ function lpCard(lps,editable,addlReadings,sessionDate){
     const hasNote=note.text||(note.images&&note.images.length);
     return`<div class="lp-item">
       <div class="lp-text">${lp.text}</div>
-      <div class="lp-meta">${TNAMES[lp.topic-1]} · ${COLS[lp.col]}</div>
+      <div class="lp-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">${TNAMES[lp.topic-1]} · ${COLS[lp.col]}${tagsHtml(lp)}</div>
       ${linkBtns(lp)}
       ${tlGroup(lp,session,`<button onclick="toggleLpNote(${lp.id})" style="font-size:11px;color:${hasNote?'var(--blue)':'var(--gray-400)'};background:none;border:none;cursor:pointer;padding:2px 0 2px 8px;font-family:inherit;flex-shrink:0">${hasNote?'📝 Note':'＋ Add note'}</button>`)}
       <div id="note-${lp.id}" style="display:none;margin-top:6px">
@@ -2628,7 +2709,7 @@ function renderSettings(){
     <div style="font-size:13px;color:var(--gray-500);line-height:1.8">
       <div>JMP 2026 Study Planner</div>
       <div style="font-size:12px;color:var(--gray-400)">Built out of boredom and a need to procrastinate — by Arno</div>
-      <div style="font-size:12px;color:var(--gray-400)">Last updated: 22 May 2026</div>
+      <div style="font-size:12px;color:var(--gray-400)">Last updated: 15 June 2026</div>
     </div>
   </div>
   <div class="card"><div class="card-title">Danger zone</div><button class="btn danger" onclick="resetPlan()">Reset and start over</button></div>`;
@@ -2636,7 +2717,7 @@ function renderSettings(){
 
 function exportProgress(){
   const exportState={
-    _version:'jmp2026_v1',
+    _version:'obgyn2026_v1',
     _exportedAt:new Date().toISOString(),
     _lpCount:state.allLPs.length,
     // Core scheduling
@@ -2670,7 +2751,7 @@ function exportProgress(){
   const json=JSON.stringify(exportState);
   const sizeMb=(new Blob([json]).size/1024/1024).toFixed(2);
   const date=dsNow().replace(/-/g,'');
-  const filename=`jmp2026_progress_${date}.json`;
+  const filename=`obgyn2026_progress_${date}.json`;
   const a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json);
   a.download=filename;
@@ -2692,7 +2773,7 @@ function importProgress(input){
       if(!data._version||!data.startDate||!data.deadline||!data.allLPs||!data.days){
         throw new Error('Invalid progress file — missing required fields.');
       }
-      if(data._version!=='jmp2026_v1'){
+      if(data._version!=='obgyn2026_v1'){
         throw new Error('Incompatible file version: '+data._version);
       }
       if(!confirm(`Import progress from ${data._exportedAt?.slice(0,10)||'unknown date'}?\n\nThis will replace your current plan. ${data._lpCount} LPs, exported ${data._exportedAt?.slice(0,10)||''}.\n\nContinue?`)){
@@ -2749,7 +2830,7 @@ function exportNotesPDF(){
   const notes=state.notes||{};
   const TL_COLOR={0:'#9ca3af',1:'#dc2626',2:'#d97706',3:'#16a34a'};
   const TL_LABEL={0:'Unrated',1:'Needs work',2:'Getting there',3:'Confident'};
-  const TNAMES_SHORT=['T1: Cardiovascular & Respiratory','T2: Gastroenterology & Renal','T3: Neurology, Endocrinology & Diabetes','T4: Rheumatology, Older Person\'s Health & Palliative Care','T5: Infectious Disease, Sexual Health & Dermatology','T6: Oncology & Haematology'];
+  const TNAMES_SHORT=["T1: Introduction to Gynaecology","T2: Early Pregnancy","T3: Antenatal Care","T4: Labour, Birth & Postpartum","T5: Gynaecology Across the Lifespan","T6: Medical Problems & Global Health"];
 
   const printTopics=state.notesPrintTopics||[1,2,3,4,5,6];
   const printMastery=state.notesPrintMastery||[0,1,2,3];
@@ -2816,7 +2897,7 @@ function exportNotesPDF(){
   </style>
   </head><body>
   <div class="page-header">
-    <div class="page-meta">JMP 2026 Study Notes &nbsp;·&nbsp; Year 4 Medicine &nbsp;·&nbsp; Exported ${exportDate}</div>
+    <div class="page-meta">JMP 2026 Study Notes &nbsp;·&nbsp; Year 4 Obstetrics &amp; Gynaecology &nbsp;·&nbsp; Exported ${exportDate}</div>
   </div>
   ${bodyHtml}
   <div class="footer"><span>JMP 2026 Study Planner</span><span>Exported ${exportDate} &nbsp;·&nbsp; ${noteCount} note${noteCount!==1?'s':''}</span></div>
@@ -2852,7 +2933,7 @@ function exportNotes(){
     return;
   }
   const exportData={
-    _version:'jmp2026_notes_v1',
+    _version:'obgyn2026_notes_v1',
     _exportedAt:new Date().toISOString(),
     _noteCount:noteCount,
     notes,
@@ -2860,7 +2941,7 @@ function exportNotes(){
   const json=JSON.stringify(exportData);
   const sizeMb=(new Blob([json]).size/1024/1024).toFixed(2);
   const date=dsNow().replace(/-/g,'');
-  const filename=`jmp2026_notes_${date}.json`;
+  const filename=`obgyn2026_notes_${date}.json`;
   const a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(json);
   a.download=filename;
@@ -2880,7 +2961,7 @@ function importNotes(input){
       if(!data._version||!data.notes){
         throw new Error('Invalid notes file.');
       }
-      if(data._version!=='jmp2026_notes_v1'){
+      if(data._version!=='obgyn2026_notes_v1'){
         throw new Error('Incompatible file version: '+data._version);
       }
       // Count how many match LPs in this user's plan
@@ -2989,7 +3070,7 @@ function applyBuf(){
   state.bufferDays=v;
   recalc(state);save(state);rerender();
 }
-function resetPlan(){if(!confirm('Reset everything and start over?'))return;state=null;lpOrder='random';lpTopicOrder=[1,2,3,4,5,6];try{localStorage.removeItem('jmp2026_v3');}catch(e){}render();}
+function resetPlan(){if(!confirm('Reset everything and start over?'))return;state=null;lpOrder='random';lpTopicOrder=[1,2,3,4,5,6];try{localStorage.removeItem('obgyn2026_v3');}catch(e){}render();}
 
 // ===== SEARCH =====
 let searchQuery='';
@@ -3055,6 +3136,7 @@ function searchBuildHaystack(lp){
     TNAMES[lp.topic-1]||'',
     `t${lp.topic}`,`topic ${lp.topic}`,
     COLS[lp.col]||'',
+    (lp.tags||[]).join(' '),
     note&&note.text||'',
     day?searchDateVariants(day.date,'due scheduled'):'',
     completedDay?searchDateVariants(completedDay.date,'done completed finished'):'',
@@ -3263,6 +3345,7 @@ function renderSearchRowHtml(lp,idx){
       <div class="search-result-main">
         <div class="search-tlabel search-tlabel-${lp.topic}">${searchHighlight(topicFull,q)}${linkIconHtml}</div>
         <div class="search-result-text">${searchHighlight(lp.text||'',q)}</div>
+        ${(lp.tags&&lp.tags.length)?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${tagsHtml(lp)}</div>`:''}
         ${noteSnippetHtml}
         ${statusLineHtml}
       </div>
